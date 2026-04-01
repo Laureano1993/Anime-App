@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime App</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <nav>
+                <div class="nav__logo">
+                    <h1>Anime App</h1>
+                </div>
+
+                <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+
+                <div class="nav__menu">
+                    <ul>
+                        <li><a href="#" id="btnViendo">Viendo</a></li>
+                        <li><a href="#" id="btnVistos">Vistos</a></li>
+                        <li><a href="#" id="btnEspera">En Espera</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <section class="addAnime">
+                <h2>Agregar Anime</h2>
+                <form id="formAnime">
+                    <input type="text" id="inputNombre" placeholder="Nombre del anime" required>
+                    <input type="text" id="inputGenero" placeholder="Género" required>
+                    <select id="inputEstado" required>
+                        <option value="">Selecciona un estado</option>
+                        <option value="Viendo">Viendo</option>
+                        <option value="Visto">Visto</option>
+                        <option value="En Espera">En Espera</option>
+                    </select>
+                    <button type="submit">Agregar</button>
+                </form>
+            </section>
+
+            <section class="animeList">
+                <h2 id="sectionTitle">Viendo</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Género</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animeTableBody">
+                        <!-- Aquí se agregarán los animes -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="dist/app.js"></script>
+</body>
+</html>

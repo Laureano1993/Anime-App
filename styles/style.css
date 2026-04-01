@@ -1,0 +1,433 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAV STYLES */
+header {
+    width: 100%;
+    background-color: #51cf66;
+    color: white;
+    padding: 0;
+    border: 1px solid black;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+}
+
+.nav__logo h1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Hamburger Button */
+.nav__toggle {
+    width: 40px;
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    border: 1px solid black;
+}
+
+.nav__toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav__toggle.active .hamburger:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav__toggle.active .hamburger:nth-child(2) {
+    opacity: 0;
+}
+
+.nav__toggle.active .hamburger:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+/* Menu */
+.nav__menu ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav__menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+.nav__menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.nav__menu a.active {
+    background-color: rgba(0, 0, 0, 0.2);
+    font-weight: 600;
+}
+
+/* MAIN STYLES */
+main {
+    flex-grow: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    width: 100%;
+}
+
+/* FORM STYLES */
+.addAnime {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.addAnime h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.addAnime form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.addAnime input,
+.addAnime select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.addAnime input:focus,
+.addAnime select:focus {
+    outline: none;
+    border-color: #51cf66;
+    box-shadow: 0 0 0 3px rgba(81, 207, 102, 0.1);
+}
+
+.addAnime button {
+    padding: 12px 30px;
+    background-color: #51cf66;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.addAnime button:hover {
+    background-color: #40c057;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(81, 207, 102, 0.3);
+}
+
+.addAnime button:active {
+    transform: translateY(0);
+}
+
+/* TABLE STYLES */
+.animeList {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.animeList h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background-color: #51cf66;
+    color: white;
+}
+
+thead th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ACTION BUTTONS */
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[onclick*="eliminar"] {
+    background-color: #dc3545;
+    color: white;
+}
+
+button[onclick*="eliminar"]:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+button[onclick*="terminado"] {
+    background-color: #28a745;
+    color: white;
+}
+
+button[onclick*="terminado"]:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE DESIGN */
+/* Tablet */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 20px;
+    }
+
+    .nav__toggle {
+        display: block;
+    }
+
+    .nav__menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #51cf66;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav__menu.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav__menu ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+    }
+
+    .nav__menu li {
+        width: 100%;
+    }
+
+    .nav__menu a {
+        display: block;
+        padding: 15px 30px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav__menu a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: none;
+    }
+
+    .nav__menu a:last-child {
+        border-bottom: none;
+    }
+
+    .addAnime form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .addAnime button {
+        grid-column: 1 / -1;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .addAnime,
+    .animeList {
+        padding: 20px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    nav {
+        padding: 15px 20px;
+        width: 100%;
+    }
+
+    .nav__logo h1 {
+        font-size: 20px;
+    }
+
+    .nav__menu {
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    .addAnime form {
+        grid-template-columns: 1fr;
+    }
+
+    .addAnime h2,
+    .animeList h2 {
+        font-size: 20px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .addAnime,
+    .animeList {
+        padding: 15px;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 320px) {
+    nav {
+        padding: 10px 15px;
+        width: 100%;
+        margin: 0;
+        max-width: none;
+    }
+
+    .nav__logo h1 {
+        font-size: 18px;
+    }
+
+    .nav__toggle {
+        padding: 8px;
+    }
+
+    .hamburger {
+        width: 20px;
+        height: 2px;
+        margin: 3px 0;
+    }
+
+    .nav__menu a {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .addAnime,
+    .animeList {
+        padding: 12px;
+    }
+
+    .addAnime h2,
+    .animeList h2 {
+        font-size: 18px;
+    }
+}
